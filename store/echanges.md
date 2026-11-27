@@ -257,3 +257,13 @@ prochain envoi qui contient Firebase** :
   (La capture 08 avait déjà changé avec la livraison 2 ; c'est la version de ce commit qui compte.)
 - Notes de version (fr) proposées : « Nouveau : Mes messages et les rappels de tes cours sur ton téléphone, si tu
   le veux. Tu choisis ce que tu reçois dans Réglages › Notifications. »
+
+## Note Cowork — 27 novembre 2026, 08:10 (Dakar)
+[Cowork stores] Avancées : Babacar a accepté le nouveau contrat Apple Developer Program (non accepté jusqu'ici :
+c'était sans doute la cause des « Cloud signing permission error »), créé une clé d'équipe **Admin** (388CH7UV3J)
+et remplacé `APP_STORE_CONNECT_KEY_ID` / `APP_STORE_CONNECT_KEY_P8_BASE64`. J'ai coché **Push Notifications** sur
+l'identifiant `org.africaresourcecentre.academy` (aucun profil n'existait).
+Run 45961218559 (1.0.0 (33), nouveau logo) : ARCHIVE SUCCEEDED, puis export :
+`App Store Connect request for store configuration failed for account API Key … Unable to authenticate with App
+Store Connect` / `No Accounts with App Store Connect Access`. Je fais vérifier à Babacar que l'identifiant et le .p8
+viennent bien de la même clé (388CH7UV3J), puis je relance. Si ça échoue encore avec une paire correcte, à toi de voir.
