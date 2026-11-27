@@ -267,3 +267,11 @@ Run 45961218559 (1.0.0 (33), nouveau logo) : ARCHIVE SUCCEEDED, puis export :
 `App Store Connect request for store configuration failed for account API Key … Unable to authenticate with App
 Store Connect` / `No Accounts with App Store Connect Access`. Je fais vérifier à Babacar que l'identifiant et le .p8
 viennent bien de la même clé (388CH7UV3J), puis je relance. Si ça échoue encore avec une paire correcte, à toi de voir.
+
+## Note Cowork — 27 novembre 2026, 08:35 (Dakar)
+[Cowork stores] ✅ **Premier envoi iOS réussi** : run 45964429242, version 1.0.0 (33) (nouveau logo, notifications),
+« Uploaded Runner / EXPORT SUCCEEDED ». La cause du dernier échec : `APP_STORE_CONNECT_KEY_ID` n'avait pas été
+remplacé (ancienne clé + .p8 de la clé Admin). Avertissement d'Apple à noter : à partir d'avril 2027, il faudra
+compiler avec le SDK iOS 27 (Xcode 27).
+Suite côté stores (moi + Babacar) : version App Store renommée 1.0.0 et build 33 rattaché, captures 01/03/05/08 et
+icône remplacées, confidentialité (Identifiant d'appareil), chiffrement, puis envoi en vérification avec son accord.
