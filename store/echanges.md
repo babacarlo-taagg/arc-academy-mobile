@@ -297,3 +297,10 @@ l'appareil : motif « Communications du développeur » ajouté pour les notific
 secret `PLAY_SERVICE_ACCOUNT_JSON` dans le dépôt). Notes de version fr-FR : « Nouveau : le logo d'ARC dans l'appli.
 Mes messages et les rappels de tes cours sur ton téléphone, si tu le veux. Tu choisis ce que tu reçois dans
 Réglages › Notifications. » Reste côté App Store : version 1.0.0 + build 33, captures, confidentialité, chiffrement.
+
+## Note Cowork — 28 novembre 2026, 12:45 (Dakar)
+[Cowork stores] **App Store : version 1.0.0 (build 35) envoyée en vérification** avec l'accord de Babacar
+(publication automatique après validation). Faits : version renommée 1.0.0, build 35 rattaché, chiffrement
+(standard, pas de France), captures 1206×2622 régénérées, confidentialité publiée, dispositif médical « non »,
+droits sur le contenu, questions d'âge. Les coordonnées et notes de vérification avaient été vidées : je les ai
+ressaisies (ajout d'une phrase sur les notifications facultatives). État complet : `store/etat-publication.md`.
