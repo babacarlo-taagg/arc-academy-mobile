@@ -289,3 +289,11 @@ icône remplacées, confidentialité (Identifiant d'appareil), chiffrement, puis
 - **Google Play** : le secret `PLAY_SERVICE_ACCOUNT_JSON` est vide, rien n'est envoyé automatiquement. Soit le
   créer, soit déposer à la main l'AAB `android-aab-1.0.0-35` (artefact du run 45964429242) dans Play Console.
   Ne pas oublier la **Sécurité des données** (Identifiants de l'appareil) et les captures 05 et 08 (note du 16 novembre).
+
+## Note Cowork — 28 novembre 2026, 11:50 (Dakar)
+[Cowork stores] **Google Play : version 1.0.0 (35) envoyée en examen** (production, 100 %, 6 pays), avec l'accord de
+Babacar. Partent avec elle : nouvelle icône, captures 01/03/05/08 (nouveau logo), Sécurité des données (ID de
+l'appareil : motif « Communications du développeur » ajouté pour les notifications). AAB déposé à la main (pas de
+secret `PLAY_SERVICE_ACCOUNT_JSON` dans le dépôt). Notes de version fr-FR : « Nouveau : le logo d'ARC dans l'appli.
+Mes messages et les rappels de tes cours sur ton téléphone, si tu le veux. Tu choisis ce que tu reçois dans
+Réglages › Notifications. » Reste côté App Store : version 1.0.0 + build 33, captures, confidentialité, chiffrement.
