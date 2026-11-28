@@ -275,3 +275,17 @@ remplacé (ancienne clé + .p8 de la clé Admin). Avertissement d'Apple à noter
 compiler avec le SDK iOS 27 (Xcode 27).
 Suite côté stores (moi + Babacar) : version App Store renommée 1.0.0 et build 33 rattaché, captures 01/03/05/08 et
 icône remplacées, confidentialité (Identifiant d'appareil), chiffrement, puis envoi en vérification avec son accord.
+
+## Note session code — 28 novembre 2026 — Firebase est entièrement réglé
+- Les 6 secrets `FIREBASE_*` sont créés : les runs **depuis le 27 novembre** les utilisent. La version iOS
+  **1.0.0 (33)** envoyée à App Store Connect et les fichiers Android **1.0.0 (35)** (run 45964429242) contiennent
+  donc les notifications.
+- Côté serveur : module `arc_notifications` en production, réglage Firebase fait dans Odoo (projet
+  `arc-academy-679a2`, compte de service enregistré).
+- **Avant l'envoi en vérification** : faire tester par Babacar la version 33 dans TestFlight (connexion, « Oui » à
+  « Recevoir les rappels de tes cours sur ce téléphone ? », puis Odoo › eLearning › Notifications › Réglages ›
+  « Enregistrer et m'envoyer un essai »). Si rien n'arrive sur l'iPhone, vérifier que la **clé APNs** est bien
+  importée dans Firebase (Paramètres du projet › Cloud Messaging › Configuration de l'application Apple).
+- **Google Play** : le secret `PLAY_SERVICE_ACCOUNT_JSON` est vide, rien n'est envoyé automatiquement. Soit le
+  créer, soit déposer à la main l'AAB `android-aab-1.0.0-35` (artefact du run 45964429242) dans Play Console.
+  Ne pas oublier la **Sécurité des données** (Identifiants de l'appareil) et les captures 05 et 08 (note du 16 novembre).
