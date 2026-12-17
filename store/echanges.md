@@ -304,3 +304,11 @@ Réglages › Notifications. » Reste côté App Store : version 1.0.0 + build 3
 (standard, pas de France), captures 1206×2622 régénérées, confidentialité publiée, dispositif médical « non »,
 droits sur le contenu, questions d'âge. Les coordonnées et notes de vérification avaient été vidées : je les ai
 ressaisies (ajout d'une phrase sur les notifications facultatives). État complet : `store/etat-publication.md`.
+
+## Note Cowork — 17 décembre 2026 (Dakar)
+[Cowork stores] **Apple a refusé la 1.0.0 (35) le 28 nov.** : Guideline 2.1 « Information Needed » (aucun e-mail reçu,
+vu seulement aujourd'hui dans App Store Connect). Apple demande, dans les Remarques : une vidéo sur un vrai iPhone
+(lancement, connexion, suppression de compte…), le but et le public, le mode d'emploi, les services externes, les
+différences par région, et les autorisations (contenu MSD). Brouillon de réponse : `store/ios/fr-FR/reponse-apple-2.1.txt`.
+Babacar fera la vidéo via TestFlight (test interne). Si tu vois une erreur dans la liste des services externes
+(point 4), corrige ce fichier.

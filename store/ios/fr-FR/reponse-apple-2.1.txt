@@ -1,0 +1,19 @@
+Réponse à Apple — Guideline 2.1 Information Needed (soumission du 28 nov. 2026)
+À coller dans App Store Connect › version 1.0.0 › Informations utiles à la vérification › Remarques (anglais).
+Remplacer [LIEN VIDÉO] par le lien de la vidéo (Google Drive, accès « toute personne disposant du lien »).
+Le code du compte de démonstration reste uniquement dans le champ « Mot de passe », jamais ici.
+
+----- TEXTE À COLLER -----
+1. Screen recording (iPhone, latest iOS, build 1.0.0 (35)): [LIEN VIDÉO]
+It starts at app launch and shows: choosing a profile on a shared phone, sign-in with the demo account (one-time code), "My courses", opening a course and a lesson, offline use, Settings > Notifications, and Settings > "Supprimer mon compte" (account deletion screen; the request is not sent in the video so the demo account keeps working).
+
+2. Purpose and audience: ARC Academy is the mobile app of the Africa Resource Centre (ARC), a non-profit that trains health workers in West and Central Africa (nurses, midwives, community health workers, pharmacists, supply-chain staff). It lets them follow ARC's continuing-education courses (e.g. pharmacovigilance, medicine supply management) on low-end phones, offline: courses are downloaded once and progress is sent when the network comes back. The app is free, has no ads, no purchases and no patient data.
+
+3. How to use it: open the app, create a local profile (any name, then any 4-digit PIN if asked), enter the demo e-mail address shown in Sign-in Information, tap "Recevoir un code", then enter the code given in the Password field (no e-mail is sent for the demo account; the code always works). "Mes formations" then lists two courses; open one, download it, and open any lesson. The app is in French. Accounts are created by ARC for enrolled learners; there is no in-app registration. Account deletion is in Settings > "Supprimer mon compte" (also on the web: https://academy.africaresourcecentre.org/suppression-compte).
+
+4. External services: ARC Academy's own server (https://academy.africaresourcecentre.org, Odoo) for sign-in, courses and progress; e-mail sent by that server for the one-time sign-in codes; Firebase Cloud Messaging / Apple Push Notification service for optional course reminders and ARC messages. Some lessons link to MSD Manuals articles, shown under ARC's partnership with MSD Manuals. No AI service, no payment processor, no third-party analytics or advertising.
+
+5. Regions: the app works the same in all countries where it is offered (Senegal, Benin, Niger, DR Congo). Content is in French.
+
+6. Regulated industry / third-party material: the app provides professional education only; it gives no diagnosis or treatment and is not a medical device. The app is published by TAAGG (TAAG SASU, Dakar) as ARC's technical service provider. MSD Manuals content is used under the ARC × MSD Manuals partnership (links carry MSD's partner tracking). Documentation can be provided on request.
+----- FIN -----
