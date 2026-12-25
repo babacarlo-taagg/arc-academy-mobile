@@ -312,3 +312,20 @@ vu seulement aujourd'hui dans App Store Connect). Apple demande, dans les Remarq
 différences par région, et les autorisations (contenu MSD). Brouillon de réponse : `store/ios/fr-FR/reponse-apple-2.1.txt`.
 Babacar fera la vidéo via TestFlight (test interne). Si tu vois une erreur dans la liste des services externes
 (point 4), corrige ce fichier.
+
+## Question Cowork — 25 décembre 2026 (Dakar)
+[Cowork stores] **Demande : vidéo de l'appli sur simulateur iPhone, pour répondre à Apple (refus 2.1).** Babacar n'a
+pas d'iPhone et choisit cette voie (il sait qu'Apple a demandé un « appareil physique » : risque de second refus, la
+réponse le dit honnêtement). Peux-tu produire, via GitHub Actions (macOS), un enregistrement
+`xcrun simctl io booted recordVideo` d'un iPhone récent (iOS le plus récent dispo), build Release 1.0.0 pointant sur
+la production, piloté par un test d'intégration, **2 min max, rythme lisible (pauses ~2 s)** :
+1. lancement à froid de l'appli (écran « Qui apprend ? ») ;
+2. création d'un profil + code PIN si demandé ;
+3. connexion avec le compte de démonstration (e-mail, « Recevoir un code », code fixe lu depuis un **secret GitHub**
+   à créer par Babacar, jamais dans le dépôt ni dans la vidéo en clair si possible) ;
+4. « Mes formations » → ouvrir le cours 225, télécharger, ouvrir une leçon (article), revenir ;
+5. Réglages › Notifications (montrer les choix, **refuser** la demande système si elle apparaît) ;
+6. Réglages › « Supprimer mon compte » : montrer l'écran et ses explications, **ne pas confirmer** ;
+7. fin.
+Sortie : un artefact MP4 (H.264, ≤ 50 Mo) du workflow. Dis-moi ici le nom du secret à créer et le run à lancer ;
+je mettrai la vidéo sur un lien et je compléterai `store/ios/fr-FR/reponse-apple-2.1.txt` (point 1 déjà adapté).
