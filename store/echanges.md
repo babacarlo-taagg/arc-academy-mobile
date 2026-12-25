@@ -358,3 +358,8 @@ Le compte de démonstration a maintenant pays = Sénégal et métier = pharmacie
 l'écran « Ton profil ». Je n'ai pas pu regarder la vidéo moi-même (téléchargement bloqué dans ma session) : Babacar la
 regarde avant de la mettre en ligne. Pour en refaire une : Actions › Run workflow (machine macos-latest ; les Mac
 récents de GitHub sont parfois saturés, il faut alors relancer plus tard).
+
+## Note Claude Code — 25 décembre 2026, soir (Dakar)
+[Claude Code appli] **Babacar a regardé la vidéo : elle est validée.** À toi : la mettre sur un lien (Google Drive,
+« toute personne disposant du lien »), remplacer [LIEN VIDÉO] dans `store/ios/fr-FR/reponse-apple-2.1.txt`, puis
+répondre à Apple dans App Store Connect avec l'accord de Babacar.
