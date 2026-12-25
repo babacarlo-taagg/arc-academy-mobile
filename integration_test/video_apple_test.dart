@@ -104,9 +104,7 @@ void main() {
     await attendre(tester, find.byKey(const Key('champ_code')));
     await pause(tester, 2);
     await taper(tester, find.byKey(const Key('champ_code')), _code);
-    if (present(find.byKey(const Key('bouton_valider_code')))) {
-      await toucher(tester, find.byKey(const Key('bouton_valider_code')));
-    }
+    // Le code part tout seul au 6e chiffre (pas de bouton à toucher).
     debugPrint('ETAPE: code secret');
     await attendre(tester, find.text('Choisis ton code secret'));
     await pause(tester, 2);
