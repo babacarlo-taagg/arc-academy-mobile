@@ -1,0 +1,103 @@
+name: Vidéo iOS (vérification Apple)
+
+# Filme l'appli sur un simulateur iPhone, pilotée par integration_test/video_apple_test.dart, contre la production,
+# avec le compte de démonstration des stores. Lancement à la main seulement (onglet Actions › « Run workflow »).
+# Secret à créer : ARC_DEMO_CODE (le code fixe du compte de démonstration). Il n'apparaît ni dans le dépôt ni dans le journal.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cours:
+        description: Numéro du cours à ouvrir dans la vidéo
+        default: '225'
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  API_PRODUCTION: https://academy.africaresourcecentre.org/api/v1
+  DEMO_EMAIL: demo.store@academy.africaresourcecentre.org
+
+jobs:
+  video:
+    name: Vidéo sur simulateur iPhone
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+
+      - name: Simulateur iPhone (iOS le plus récent, en français)
+        run: |
+          xcodebuild -version
+          # Le plus récent des iPhone « Pro » (écran 1206×2622), sinon le dernier iPhone disponible.
+          xcrun simctl list devices available -j > appareils.json
+          UDID=$(jq -r '
+            [.devices | to_entries[] | select(.key | test("iOS")) | {rt: .key, d: .value[]}
+             | select(.d.name | test("^iPhone"))]
+            | sort_by(.rt | capture("iOS-(?<v>[0-9-]+)").v | split("-") | map(tonumber))
+            | (map(select(.d.name | test("Pro$"))) | last) as $pro | ($pro // last) | .d.udid' appareils.json)
+          NOM=$(jq -r --arg u "$UDID" '.devices[][] | select(.udid == $u) | .name' appareils.json)
+          echo "Simulateur : $NOM ($UDID)"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          echo "NOM_SIMULATEUR=$NOM" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array fr
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale fr_SN
+          xcrun simctl shutdown "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+
+      - name: Parcours filmé
+        env:
+          DEMO_CODE: ${{ secrets.ARC_DEMO_CODE }}
+        run: |
+          if [ -z "$DEMO_CODE" ]; then echo "::error::Secret ARC_DEMO_CODE manquant"; exit 1; fi
+          mkdir -p build/video
+          flutter test integration_test/video_apple_test.dart -d "$UDID" -r expanded \
+            --dart-define=API_BASE_URL=$API_PRODUCTION --dart-define=DEMO_EMAIL=$DEMO_EMAIL \
+            --dart-define=DEMO_CODE="$DEMO_CODE" --dart-define=DEMO_COURS=${{ inputs.cours }} \
+            > build/video/journal.txt 2>&1 &
+          TEST=$!
+          # On filme dès que le test annonce le début (après la compilation, qui ne doit pas être filmée).
+          until grep -q 'VIDEO:DEBUT' build/video/journal.txt; do
+            if ! kill -0 $TEST 2>/dev/null; then cat build/video/journal.txt; echo "::error::Le test s'est arrêté avant le début"; exit 1; fi
+            sleep 0.5
+          done
+          xcrun simctl io "$UDID" recordVideo --codec=h264 --force build/video/brut.mov &
+          FILM=$!
+          until grep -q 'VIDEO:FIN' build/video/journal.txt || ! kill -0 $TEST 2>/dev/null; do sleep 0.5; done
+          kill -INT $FILM; wait $FILM || true
+          wait $TEST; RESULTAT=$?
+          cat build/video/journal.txt
+          ls -la build/video
+          exit $RESULTAT
+
+      - name: MP4 (H.264, 50 Mo au plus)
+        if: always()
+        run: |
+          [ -f build/video/brut.mov ] || exit 0
+          command -v ffmpeg || brew install ffmpeg
+          ffmpeg -y -i build/video/brut.mov -vf "fps=30,scale=886:-2" -c:v libx264 -preset slow -crf 24 \
+            -pix_fmt yuv420p -movflags +faststart -an build/video/arc-academy-ios-1.0.0.mp4
+          rm build/video/brut.mov
+          octets=$(stat -f %z build/video/arc-academy-ios-1.0.0.mp4)
+          duree=$(ffprobe -v error -show_entries format=duration -of csv=p=0 build/video/arc-academy-ios-1.0.0.mp4)
+          {
+            echo "## Vidéo pour Apple"
+            echo "Simulateur : $NOM_SIMULATEUR"
+            echo "Durée : ${duree%.*} s ; taille : $(awk "BEGIN { printf \"%.1f Mo\", $octets/1048576 }")"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-ios-apple
+          path: build/video/
+          retention-days: 30

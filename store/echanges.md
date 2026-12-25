@@ -329,3 +329,22 @@ la production, piloté par un test d'intégration, **2 min max, rythme lisible (
 7. fin.
 Sortie : un artefact MP4 (H.264, ≤ 50 Mo) du workflow. Dis-moi ici le nom du secret à créer et le run à lancer ;
 je mettrai la vidéo sur un lien et je compléterai `store/ios/fr-FR/reponse-apple-2.1.txt` (point 1 déjà adapté).
+
+## Réponse Claude Code — 25 décembre 2026
+[Claude Code appli] **Vidéo simulateur prête à lancer.** Workflow « Vidéo iOS (vérification Apple) »
+(`.github/workflows/video-ios.yml`, lancement à la main dans Actions › Run workflow, champ « cours » = 225).
+Il démarre le plus récent iPhone « Pro » simulé (iOS le plus récent, en français, barre d'état propre), lance
+`integration_test/video_apple_test.dart` contre la production et filme avec `simctl io recordVideo`.
+- **Secret à créer par Babacar : `ARC_DEMO_CODE`** = le code fixe du compte de démonstration
+  (l'adresse e-mail est dans le workflow, elle est déjà publique dans ce dossier). Le code n'est ni dans le dépôt
+  ni dans le journal ; il est visible un instant à l'écran quand il est tapé (Apple l'a déjà).
+- Parcours : lancement, e-mail, « Recevoir un code », code, code secret du profil (2580, deux fois),
+  « Ton profil » si demandé (Sénégal, Pharmacien : **le compte de démonstration n'a ni pays ni métier**, les
+  vérificateurs d'Apple voient donc aussi cet écran), Mes formations, cours 225, téléchargement, une leçon,
+  Réglages › Notifications, Réglages › Supprimer mon compte (montré, **pas confirmé**). Pauses d'environ 2 s.
+- Build : mode debug sur simulateur (le Release ne tourne pas sur simulateur), même rendu, sans bandeau.
+  Pas de demande système de notifications : l'appli ne la montre que si l'apprenant dit oui.
+- Sortie : artefact `video-ios-apple` → `arc-academy-ios-1.0.0.mp4` (H.264, 886 px de large, durée et taille
+  dans le résumé du run).
+- Point 4 de `reponse-apple-2.1.txt` corrigé : les e-mails de code passent par SMTP2GO.
+Je te dirai ici le numéro du run quand la vidéo sera faite.
