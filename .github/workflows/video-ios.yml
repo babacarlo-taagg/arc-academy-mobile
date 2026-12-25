@@ -74,8 +74,9 @@ jobs:
           FILM=$!
           until grep -q 'VIDEO:FIN' build/video/journal.txt || ! kill -0 $TEST 2>/dev/null; do sleep 0.5; done
           kill -INT $FILM; wait $FILM || true
-          wait $TEST; RESULTAT=$?
-          cat build/video/journal.txt
+          RESULTAT=0; wait $TEST || RESULTAT=$?
+          # Journal sans les lignes de compilation (le code de démonstration n'y figure pas).
+          grep -v '^\s*$' build/video/journal.txt | tail -150
           ls -la build/video
           exit $RESULTAT
 

@@ -79,6 +79,7 @@ void main() {
     binding.platformDispatcher.localeTestValue = const Locale('fr', 'SN');
     binding.platformDispatcher.localesTestValue = const [Locale('fr', 'SN')];
 
+    debugPrint('ETAPE: lancement');
     // 1. Lancement de l'appli.
     debugPrint('VIDEO:DEBUT');
     await Future<void>.delayed(const Duration(seconds: 3));
@@ -86,6 +87,7 @@ void main() {
     await attendre(tester, find.byKey(const Key('champ_email')));
     await pause(tester, 2.5);
 
+    debugPrint('ETAPE: connexion');
     // 2. Connexion avec le compte de démonstration : e-mail, code reçu, code secret du profil.
     await taper(tester, find.byKey(const Key('champ_email')), _email);
     await toucher(tester, find.byKey(const Key('bouton_recevoir_code')));
@@ -95,6 +97,7 @@ void main() {
     if (present(find.byKey(const Key('bouton_valider_code')))) {
       await toucher(tester, find.byKey(const Key('bouton_valider_code')));
     }
+    debugPrint('ETAPE: code secret');
     await attendre(tester, find.text('Choisis ton code secret'));
     await pause(tester, 2);
     for (var fois = 0; fois < 2; fois++) {
@@ -106,6 +109,7 @@ void main() {
       await toucher(tester, find.byIcon(Icons.check_rounded));
     }
 
+    debugPrint('ETAPE: ton profil');
     // « Ton profil » : pays et métier, demandés une seule fois.
     final fin = DateTime.now().add(const Duration(seconds: 60));
     while (!present(find.byKey(const Key('bouton_profil_continuer'))) &&
@@ -128,6 +132,7 @@ void main() {
       await toucher(tester, find.byKey(const Key('bouton_profil_continuer')));
     }
 
+    debugPrint('ETAPE: mes formations');
     // 3. Mes formations, puis le cours : téléchargement et une leçon.
     final carte = find.byKey(const Key('formation_$_cours'));
     await attendre(tester, carte);
@@ -144,6 +149,7 @@ void main() {
       }
       await pause(tester, 2.5);
     }
+    debugPrint('ETAPE: lecon');
     final lecon = find.byWidgetPredicate(
       (w) => w.key is ValueKey<String> && '${(w.key! as ValueKey).value}'.startsWith('lecon_'),
     );
@@ -153,6 +159,7 @@ void main() {
     await retour(tester);
     await retour(tester);
 
+    debugPrint('ETAPE: notifications');
     // 4. Réglages › Notifications : les choix de l'apprenant.
     await attendre(tester, find.byKey(const Key('bouton_reglages')));
     await toucher(tester, find.byKey(const Key('bouton_reglages')), pauseApres: 2.5);
@@ -160,6 +167,7 @@ void main() {
     await faireDefiler(tester);
     await retour(tester);
 
+    debugPrint('ETAPE: suppression');
     // 5. Réglages › Supprimer mon compte : l'écran et ses explications, sans confirmer.
     await toucher(tester, find.byKey(const Key('bouton_supprimer_mon_compte')), pauseApres: 3);
     await faireDefiler(tester);
