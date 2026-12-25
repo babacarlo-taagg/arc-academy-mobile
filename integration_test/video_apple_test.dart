@@ -36,6 +36,16 @@ void main() {
   bool present(Finder f) => f.evaluate().isNotEmpty;
 
   Future<void> toucher(WidgetTester tester, Finder f, {double pauseApres = 1.5}) async {
+    // Élément plus bas dans une liste, pas encore construit : on fait défiler jusqu'à lui.
+    if (f.evaluate().isEmpty && find.byType(Scrollable).evaluate().isNotEmpty) {
+      await tester.scrollUntilVisible(
+        f,
+        250,
+        scrollable: find.byType(Scrollable).first,
+        duration: const Duration(milliseconds: 300),
+      );
+      await pause(tester, 1);
+    }
     await tester.ensureVisible(f.first);
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(f.first);
