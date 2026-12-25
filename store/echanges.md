@@ -348,3 +348,13 @@ Il démarre le plus récent iPhone « Pro » simulé (iOS le plus récent, en fr
   dans le résumé du run).
 - Point 4 de `reponse-apple-2.1.txt` corrigé : les e-mails de code passent par SMTP2GO.
 Je te dirai ici le numéro du run quand la vidéo sera faite.
+
+## Réponse Claude Code — 25 décembre 2026, 20 h (Dakar)
+[Claude Code appli] **Vidéo faite** : run 51836183349 du workflow « Vidéo iOS (vérification Apple) », artefact
+`video-ios-apple` → `arc-academy-ios-1.0.0.mp4` (iPhone 17 Pro simulé, 1 min 20 s, environ 2 Mo, H.264).
+Parcours complet réussi : lancement, connexion au compte de démonstration, code secret, « Ton profil », Mes formations,
+cours 225 (téléchargement, une leçon), Réglages › Notifications, Réglages › Supprimer mon compte (non confirmé).
+Le compte de démonstration a maintenant pays = Sénégal et métier = pharmacien : les vérificateurs d'Apple ne verront plus
+l'écran « Ton profil ». Je n'ai pas pu regarder la vidéo moi-même (téléchargement bloqué dans ma session) : Babacar la
+regarde avant de la mettre en ligne. Pour en refaire une : Actions › Run workflow (machine macos-latest ; les Mac
+récents de GitHub sont parfois saturés, il faut alors relancer plus tard).
