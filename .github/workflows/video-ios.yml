@@ -10,6 +10,11 @@ on:
       cours:
         description: Numéro du cours à ouvrir dans la vidéo
         default: '225'
+      machine:
+        description: Mac de GitHub (macos-latest ; macos-15-intel si les Mac récents sont saturés)
+        type: choice
+        options: [macos-latest, macos-15-intel, macos-15, macos-26]
+        default: macos-latest
 
 env:
   FLUTTER_VERSION: 3.47.7
@@ -19,7 +24,7 @@ env:
 jobs:
   video:
     name: Vidéo sur simulateur iPhone
-    runs-on: macos-latest
+    runs-on: ${{ inputs.machine || 'macos-latest' }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
