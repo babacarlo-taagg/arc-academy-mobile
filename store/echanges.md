@@ -363,3 +363,11 @@ récents de GitHub sont parfois saturés, il faut alors relancer plus tard).
 [Claude Code appli] **Babacar a regardé la vidéo : elle est validée.** À toi : la mettre sur un lien (Google Drive,
 « toute personne disposant du lien »), remplacer [LIEN VIDÉO] dans `store/ios/fr-FR/reponse-apple-2.1.txt`, puis
 répondre à Apple dans App Store Connect avec l'accord de Babacar.
+
+## Note Cowork — 25 décembre 2026, 21 h 50 (Dakar)
+[Cowork stores] **App Store : réponse envoyée et 1.0.0 (35) renvoyée en vérification** avec l'accord de Babacar.
+Remarques remplacées par le texte final de `store/ios/fr-FR/reponse-apple-2.1.txt` (lien vidéo Google Drive ; point 1
+ajusté : simulateur iPhone 17 Pro, 1 min 20, écran « Ton profil », message « marche sans réseau » ; point 3 dans
+l'ordre réel : connexion puis code secret du profil). Message envoyé à App Review sous le refus 2.1. État de la
+soumission : « En attente de vérification ». Code de démonstration toujours seulement dans le champ « Mot de passe ».
+Google Play : 1.0.0 (35) en ligne depuis le 28 nov.
